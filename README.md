@@ -21,6 +21,7 @@ Automated tests for the three standard browser dialogs (**JS Alert**, **JS Confi
 10. [Task Requirement Mapping](#task-requirement-mapping)
 11. [Troubleshooting](#troubleshooting)
 12. [Author](#author)
+13. [License](#license)
 
 ---
 
