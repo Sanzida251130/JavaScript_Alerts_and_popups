@@ -191,4 +191,7 @@ Add your own screenshots here after running the tests:
 ## Author
 
 **Sumaya Sanzida**
-Course: Software Testing & Maintenance Lab
+
+## License
+
+This is an academic lab project created for educational purposes as part of the Software Testing Lab coursework. No license is applied to this repository.
