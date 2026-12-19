@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lavender">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="lavender"]{--bg:#f1ecfb;--card:#fbf9ff;--ink:#2d2347;--muted:#6f6490;--accent:#7b5fd0;--accent-ink:#fff;--line:#d9cff2;--ok:#3f8f6b}
+:root[data-theme="brick"]{--bg:#f6e4dc;--card:#fff8f5;--ink:#3b1712;--muted:#8a5648;--accent:#b5361f;--accent-ink:#fff;--line:#ebc5b8;--ok:#8a7a1f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;padding:40px 20px;transition:background .3s}
+main{max-width:760px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h1{font-family:"Bricolage Grotesque",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0}
+.sub{color:var(--muted);margin:8px 0 0}
+.themes{display:flex;gap:8px}
+.themes button{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);outline:2px solid var(--line);cursor:pointer}
+.themes button:focus-visible{outline-color:var(--ink)}
+#t-lavender{background:#7b5fd0}#t-brick{background:#b5361f}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:14px}
+.row:nth-child(2){border-radius:6px 28px 6px 28px}
+.row h2{font-family:"Bricolage Grotesque",Georgia,serif;font-size:1.25rem;margin:0}
+.row p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.act{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:11px 22px;font:500 1rem "DM Sans",sans-serif;cursor:pointer;transition:transform .15s}
+.act:hover{transform:translateY(-2px)}
+.act:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.result{margin-top:22px;padding:20px 24px;border-left:8px solid var(--accent);background:var(--card);border-radius:0 18px 18px 0}
+.result small{color:var(--muted);display:block}
+#result{font-family:"Bricolage Grotesque",Georgia,serif;font-size:1.5rem;margin:4px 0 0;min-height:1.6em}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1 id="title">Dialog Tab with Alerts and Popups</h1>
+    <p class="sub" id="owner">Testing using Selenium Web-driver · built by Sanzida</p>
+  </div>
+  <div class="themes" role="group" aria-label="Theme">
+    <button id="t-lavender" aria-label="Lavender theme"></button>
+    <button id="t-brick" aria-label="Brick theme"></button>
+  </div>
+</header>
+
+<section class="row">
+  <div><h2>JS Alert</h2><p>One button, one message.</p></div>
+  <button class="act" id="btn-alert">Trigger alert</button>
+</section>
+<section class="row">
+  <div><h2>JS Confirm</h2><p>OK or Cancel, you decide.</p></div>
+  <button class="act" id="btn-confirm">Trigger confirm</button>
+</section>
+<section class="row">
+  <div><h2>JS Prompt</h2><p>Type something and send it back.</p></div>
+  <button class="act" id="btn-prompt">Trigger prompt</button>
+</section>
+
+<div class="result" aria-live="polite">
+  <small>Last result</small>
+  <p id="result">Nothing yet</p>
+</div>
+</main>
+<script>
+const result = document.getElementById("result");
+const root = document.documentElement;
+function setTheme(t){root.dataset.theme=t}
+document.getElementById("t-lavender").onclick=()=>setTheme("lavender");
+document.getElementById("t-brick").onclick=()=>setTheme("brick");
+
+document.getElementById("btn-alert").onclick=()=>{
+  alert("I am a JS Alert");
+  result.textContent="You successfully clicked an alert";
+};
+document.getElementById("btn-confirm").onclick=()=>{
+  const ok=confirm("I am a JS Confirm");
+  result.textContent="You clicked: "+(ok?"Ok":"Cancel");
+};
+document.getElementById("btn-prompt").onclick=()=>{
+  const v=prompt("I am a JS prompt");
+  result.textContent="You entered: "+v;
+};
+</script>
+</body>
+</html>
